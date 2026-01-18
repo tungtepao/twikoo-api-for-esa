@@ -5,13 +5,11 @@ async function getFromKV(key:any,kv:string=APP_CONFIG.KV_NAMESPACE ) {
       const edgeKV = new EdgeKV({ namespace: kv });
       let getType = { type: "text" };
       let value = await edgeKV.get(key, getType);
-      console.log("get value from kv=",kv," key=",key,";value=",value)
       if (!value) {
         return null;
       }
       return value;
     } catch (error) {
-    //  console.alert(`Error getting key ${key} from KV:`, error);
       throw error;
     }
   }
@@ -22,9 +20,7 @@ async function putDataToKv(key: any, data: any, kv:string=APP_CONFIG.KV_NAMESPAC
       const edgeKV = new EdgeKV({ namespace: kv });
       let putRespdata = await edgeKV.put(key, JSON.stringify(data));
       return putRespdata;
-   //   console.alert("put data:",putRespdata)
     } catch (error) {
-   //   console.alert(`Error putting key ${key} to KV:`, error);
       throw error;
     }
   } 

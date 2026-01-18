@@ -1,4 +1,4 @@
-import { CommentResponse, ConfigReponse, RES_CODE, TwikooComment, TwikooRespone, EVENT_TYPE, EventData } from '../types';
+import { CommentResponse, ConfigReponse, RES_CODE, TwikooComment, TwikooRespone, EventData } from '../types';
 import { getFromKV, putDataToKv } from '../utils/esakv';
 
 import { createHash } from "node:crypto";
@@ -14,16 +14,16 @@ export const getViewsCount = async (eventData: EventData): Promise<any> => {
       "created": 1768442065998,
       "updated": 1768523851084,
       "meta": {
-          "revision": 6,
-          "created": 1768442065998,
-          "version": 0,
-          "updated": 1768523851084
+        "revision": 6,
+        "created": 1768442065998,
+        "version": 0,
+        "updated": 1768523851084
       },
       "$loki": 1
-  },
-  "time": 6,
-  "updated": 1,
-  "accessToken": eventData.accessToken??crypto.randomUUID().replace(/-/g, '')
+    },
+    "time": 6,
+    "updated": 1,
+    "accessToken": eventData.accessToken ?? crypto.randomUUID().replace(/-/g, '')
   }
 
 }
@@ -36,13 +36,13 @@ export const saveComment = async (eventData: EventData): Promise<TwikooRespone> 
   let key = btoa(eventData.url);// 使用url的base64为kv的存储key
 
   const commentId = crypto.randomUUID().replace(/-/g, '');
-  const mailmd5 = createHash('md5').update(eventData.mail??"").digest('hex');
+  const mailmd5 = createHash('md5').update(eventData.mail ?? "").digest('hex');
   const thiscommet: TwikooComment = {
     id: commentId,
-    nick: eventData.nick??"",
+    nick: eventData.nick ?? "",
     mailMd5: mailmd5,
     link: "",
-    comment: eventData.comment??"",
+    comment: eventData.comment ?? "",
     os: "",
     browser: "",
     ipRegion: "",
@@ -62,10 +62,9 @@ export const saveComment = async (eventData: EventData): Promise<TwikooRespone> 
   } else {
     allcomments = [...JSON.parse(oldComments), thiscommet];
   }
-  //let allcomments:TwikooComment[] = {...oldComments,thiscommet}
   const result = await putDataToKv(key, allcomments);
   console.log("put to kv:", result);
-  //修改一下，为了不刷新
+  // TODO: 原版api只返回id，全量刷新，修改成返回保存的评论实例，编译前端更新
   //return { id: commentId };
   return thiscommet;
 }

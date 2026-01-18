@@ -36,58 +36,11 @@ export interface EventData {
     comment?:string
 }
 
-/*
-{"event":"COUNTER_GET",
-"accessToken":"0ca89821e7e14705a24fc3fbf314af73",
-"url":"/2026/01/15/hello-world/",
-"href":"https://demo.iqiu.fans/2026/01/15/hello-world/",
-"title":"Hello World | Hexo"}
-*/
-
 export interface ResponseData {
     data: any  // TODO
     time:number
     updated:number
 }
-//下面是返回数据的样例
-/*
-{
-    "data": {
-        "url": "/2026/01/15/hello-world/",
-        "title": "Hello World | Hexo",
-        "time": 2,
-        "created": 1768442065998,
-        "updated": 1768460233795,
-        "meta": {
-            "revision": 1,
-            "created": 1768442065998,
-            "version": 0,
-            "updated": 1768460233796
-        },
-        "$loki": 1
-    },
-    "time": 1,
-    "updated": 1
-}
-*/
-
-
-/*
-{"event":"GET_CONFIG","accessToken":null}
-
-{
-    "code": 0,
-    "config": {
-        "VERSION": "1.6.44",
-        "IS_ADMIN": false,
-        "SHOW_IMAGE": "true",
-        "LIGHTBOX": "false",
-        "SHOW_EMOTION": "true",
-        "HIGHLIGHT": "true"
-    },
-    "accessToken": "e4ff833d64964da99b35abd499304da2"
-}
-*/
 
 /*
 TODO： 历史原因吧，只有一个是bool
@@ -106,33 +59,6 @@ export interface ConfigReponse {
     accessToken:string
 }
 
-/*
-{"event":"COMMENT_GET","accessToken":null,"url":"/2026/01/15/hello-world/"}
-{
-    "data": [
-        {
-            "id": "4919a1a471cc414482ee1fac9ec1ea26",
-            "nick": "yiqiu",
-            "mailMd5": "fb98d44ad7501a959f3f4f4a3f004fe2d9e581ea6207e218c4b02c08a4d75adf",
-            "link": "",
-            "comment": "<p>我听见风中的声音</p>\n",
-            "os": "Windows 11",
-            "browser": "Microsoft Edge 143.0.0.0",
-            "ipRegion": "",
-            "master": false,
-            "like": 0,
-            "liked": false,
-            "replies": [],
-            "ruser": null,
-            "created": 1768442100218,
-            "updated": 1768442100218
-        }
-    ],
-    "more": false,
-    "count": 1,
-    "accessToken": "b662caafe44841dbb98cc4e36d696fa5"
-}
-*/
 export interface CommentResponse {
     data:TwikooComment[]
     more:boolean
@@ -157,46 +83,6 @@ export interface TwikooComment {
     created: number,
     updated: number
 }
-
-/*
-{"event":"COUNTER_GET","accessToken":null,"url":"/2026/01/15/hello-world/","href":"https://demo.iqiu.fans/2026/01/15/hello-world/","title":"Hello World | Hexo"}
-
-{
-    "data": {
-        "url": "/2026/01/15/hello-world/",
-        "title": "Hello World | Hexo",
-        "time": 3,
-        "created": 1768442065998,
-        "updated": 1768478988673,
-        "meta": {
-            "revision": 2,
-            "created": 1768442065998,
-            "version": 0,
-            "updated": 1768478988673
-        },
-        "$loki": 1
-    },
-    "time": 2,
-    "updated": 1,
-    "accessToken": "c4382dc536aa4e80bb9734706d0bb87e"
-}
-*/
-
-
-/*
-
-{"event":"COMMENT_SUBMIT",
-"accessToken":"b662caafe44841dbb98cc4e36d696fa5",
-"nick":"casablanca",
-"mail":"casablanca@test.com",
-"link":"",
-"ua":"Mozilla/5.0 (Windows NT 11.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0",
-"url":"/2026/01/15/hello-world/",
-"href":"https://demo.iqiu.fans/2026/01/15/hello-world/",
-"comment":"<p>测试保存评论</p>\n"}
-
-{"id":"81c7d2fca3b846439890d27167b039df"}
-*/
 
 // 准备将其他不重要的都用可选参数放这里
 export interface TwikooRespone{
