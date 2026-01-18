@@ -1,0 +1,13 @@
+{
+    "name": "twikooapi",
+    "installCommand": "pnpm install",
+    "buildCommand": "pnpm build",
+    "entry": "./dist/index.js",
+    "assets": {
+      "directory": "./dist",
+      "notFoundStrategy": "404Page"
+    },
+    "dev": {
+      "port": 18080
+    }
+  }
